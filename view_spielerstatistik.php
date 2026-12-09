@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/player/view_spielerstatistik.php
- * Fileversion: 1.3.1
+ * Fileversion: 1.4.0
  *
  * PHP version 8.2
  *
@@ -237,6 +237,26 @@ $isTeamColumn = static fn(string $name): bool => in_array(strtolower(trim($name)
             <input type="text" name="link_label" value="<?= h((string)($cfg['link_label'] ?? 'Spielerstatistik')) ?>"
                    style="background:var(--bg);border:1px solid var(--border);color:var(--text);
                           border-radius:var(--radius);padding:6px 8px;font-size:.85rem">
+          </div>
+          <div>
+            <label style="display:block;font-size:.78rem;color:var(--muted)"><?php echo h(t('spst_cfg_sort_column')); ?></label>
+            <select name="sort_column"
+                    style="background:var(--bg);border:1px solid var(--border);color:var(--text);
+                           border-radius:var(--radius);padding:6px 8px;font-size:.85rem">
+<?php foreach ($spalten as $i => $sp) {
+    if (($sp['rolle'] ?? '') === 'spielerlink') { continue; } ?>
+              <option value="<?php echo (int)$i; ?>"<?php echo (int)($cfg['sort_column'] ?? 0) === (int)$i ? ' selected' : ''; ?>><?php echo h($sp['name']); ?></option>
+<?php } ?>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:.78rem;color:var(--muted)"><?php echo h(t('spst_cfg_sort_direction')); ?></label>
+            <select name="sort_direction"
+                    style="background:var(--bg);border:1px solid var(--border);color:var(--text);
+                           border-radius:var(--radius);padding:6px 8px;font-size:.85rem">
+              <option value="0"<?php echo (int)($cfg['sort_direction'] ?? 0) === 0 ? ' selected' : ''; ?>><?php echo h(t('spst_cfg_sort_desc')); ?></option>
+              <option value="1"<?php echo (int)($cfg['sort_direction'] ?? 0) === 1 ? ' selected' : ''; ?>><?php echo h(t('spst_cfg_sort_asc')); ?></option>
+            </select>
           </div>
           <label style="font-size:.83rem;display:flex;align-items:center;gap:6px">
             <input type="checkbox" name="show_zero" value="1"<?= !empty($cfg['show_zero']) ? ' checked' : '' ?>>

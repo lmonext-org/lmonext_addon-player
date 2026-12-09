@@ -8,6 +8,22 @@ Die vollständige Entwicklungshistorie bis zur Extraktion steht im
 CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
 `addon/player/*`.
 
+## Version 1.5.0
+
+- Neu: Standardsortierung im Einstellungsformular (Spielerstatistik →
+  Konfiguration): "Vorsortierung (Besucher)" (Spalte, z.B. Tore) und
+  "Sortierrichtung" (absteigend/aufsteigend). Bisher gab es dafür kein
+  Formularfeld.
+- Bugfix: Beim Speichern der Konfiguration wurden Vorsortierung, Richtung und
+  "Vorsortierung Admin" jedes Mal auf 0 zurückgesetzt (auch ein per
+  .cfg-Import übernommener Wert). Felder, die das Formular nicht mitschickt,
+  behalten jetzt ihren Wert (handler_spielerstat.php 1.2.1).
+- Bugfix: Die "Linkbezeichnung" hatte in der Besucheransicht keine Wirkung. Sie
+  ersetzt jetzt den Reiternamen (hooks_frontend.php 1.1.0, Hook
+  "liga.tab_labels"); benötigt einen Core, der diesen Hook aufruft (siehe
+  Core-Changelog src/Liga/RenderViewsTrait.php). Bei älteren Core-Versionen
+  bleibt der Reitername unverändert.
+
 ## Version 1.4.0
 
 - Fehlende lang/-Dateien ergänzt (addon.json deklarierte lang_dir bereits,

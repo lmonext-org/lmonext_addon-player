@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/player/handler_spielerstat.php
- * Fileversion: 1.2.0
+ * Fileversion: 1.2.1
  *
  * PHP version 8.2
  *
@@ -124,10 +124,14 @@ if ($action === 'spst_update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($action === 'spst_saveconfig' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     requireLogin();
     $lid = (int)($_POST['liga_id'] ?? 0);
+    // Felder, die das Formular nicht mitschickt (z.B. "Vorsortierung Admin"),
+    // behalten ihren gespeicherten Wert - vorher wurden sie bei jedem Speichern
+    // auf 0 zurückgesetzt, auch ein per .cfg-Import übernommener Wert.
+    $oldCfg = getSpielerstatConfig($lid);
     saveSpielerstatConfig($lid, [
-        'sort_column'            => (int)($_POST['sort_column'] ?? 0),
-        'sort_direction'         => isset($_POST['sort_direction']) ? 1 : 0,
-        'admin_sort_column'      => (int)($_POST['admin_sort_column'] ?? 0),
+        'sort_column'            => (int)($_POST['sort_column'] ?? $oldCfg['sort_column'] ?? 0),
+        'sort_direction'         => (int)($_POST['sort_direction'] ?? $oldCfg['sort_direction'] ?? 0) === 1 ? 1 : 0,
+        'admin_sort_column'      => (int)($_POST['admin_sort_column'] ?? $oldCfg['admin_sort_column'] ?? 0),
         'per_page'               => (int)($_POST['per_page'] ?? 17),
         'show_zero'              => isset($_POST['show_zero']) ? 1 : 0,
         'show_extra_sort_column' => isset($_POST['show_extra_sort_column']) ? 1 : 0,
