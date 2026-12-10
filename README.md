@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/lmonext-org/core">LMOnext Core</a> ·
-  <a href="https://www.liga-manager-online.org/web/">Projektseite / Project page</a> ·
+  <a href="https://www.liga-manager-online.org/lmonext/">Projektseite / Project page</a> ·
   <a href="./CHANGELOG.md">Changelog</a> ·
   Lizenz / License: GPL-3.0-only
 </p>
